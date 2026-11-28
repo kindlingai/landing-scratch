@@ -1,0 +1,11 @@
+name: CI
+on:
+  pull_request:
+  merge_group:
+jobs:
+  light:
+    runs-on: ubuntu-latest
+    steps:
+      - if: github.event_name == 'merge_group'
+        run: sleep 75
+      - run: echo ok
